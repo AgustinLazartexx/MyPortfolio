@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #000000;
+  --color-surface: #0a0a0c;
+  --color-surface-elevated: #111114;
+  --color-border-subtle: #1e1e22;
+  --color-foreground: #ffffff;
+  --color-muted: #a1a1aa;
+  --color-muted-dim: #71717a;
+  --color-accent: #c6f432;
+  --color-accent-hover: #d4fa58;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular,
+    monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #000000;
+    color: #ffffff;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #c6f432;
+    color: #000000;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c6f432;
+    outline-offset: 3px;
+  }
+}
+
+/* Global subtle dot matrix texture with radial edge fade (3%-5% opacity) */
+.bg-tech-dots {
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.045) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+  mask-image: radial-gradient(
+    ellipse 85% 75% at 50% 30%,
+    #000000 35%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 85% 75% at 50% 30%,
+    #000000 35%,
+    transparent 100%
+  );
+}
+
+.bg-tech-grid {
+  background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.bg-hero-glow {
+  background: radial-gradient(
+    65% 50% at 50% 0%,
+    rgba(198, 244, 50, 0.08) 0%,
+    rgba(198, 244, 50, 0.02) 40%,
+    rgba(0, 0, 0, 0) 75%
+  );
+}
+
+/* SpotlightCard radial surface & 1px border highlight */
+.spotlight-surface {
+  background: radial-gradient(
+    420px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    rgba(198, 244, 50, 0.08),
+    transparent 65%
+  );
+}
+
+.spotlight-border {
+  padding: 1px;
+  background: radial-gradient(
+    280px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    rgba(198, 244, 50, 0.28),
+    transparent 65%
+  );
+  -webkit-mask: linear-gradient(#ffffff 0 0) content-box,
+    linear-gradient(#ffffff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#ffffff 0 0) content-box, linear-gradient(#ffffff 0 0);
+  mask-composite: exclude;
+}
+
+/* Hero staggered entrance (GPU-accelerated opacity + transform) */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-enter {
+  opacity: 0;
+  animation: hero-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: opacity, transform;
+}
+
+/* Blinking terminal cursor */
+@keyframes terminal-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-terminal-cursor {
+  animation: terminal-blink 1.05s steps(1, end) infinite;
+}
+
+/* Subtle pulsing status dot */
+@keyframes subtle-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+}
+
+.animate-accent-pulse {
+  animation: subtle-pulse 2.4s ease-in-out infinite;
+}
+
+/* Accessibility: respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-hero-enter {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .animate-accent-pulse,
+  .animate-terminal-cursor {
+    animation: none;
+    opacity: 1;
+  }
+}
